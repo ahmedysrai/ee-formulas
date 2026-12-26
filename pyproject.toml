@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ee-formulas"
+version = "0.1.0"
+description = "Electrical engineering formulas, each checked against a circuit simulation"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Yasser Rabie Ismail" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+pictures = ["matplotlib>=3.8", "schemdraw>=0.19", "pillow"]
+
+[tool.setuptools]
+packages = ["eeformulas", "eeformulas.checks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 95
