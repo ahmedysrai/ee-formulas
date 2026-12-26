@@ -13,9 +13,11 @@ def parse(text):
     """Turn '4.7k', '100nF', '4k7' or '2.2e-6' into a float.
 
     'm' on its own is milli and 'M' is mega. A trailing unit is ignored, so
-    '10mH' is 0.01 and '50Hz' is 50.
+    '10mH' is 0.01 and '50Hz' is 50. A percentage such as '40%' is 0.4.
     """
     s = text.strip()
+    if s.endswith("%"):
+        return parse(s[:-1]) / 100
     for unit in UNITS:
         if s.endswith(unit) and len(s) > len(unit):
             body = s[: -len(unit)]

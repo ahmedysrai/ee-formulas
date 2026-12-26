@@ -12,6 +12,9 @@ authors = [{ name = "Ahmed Yasser Rabie Ismail" }]
 requires-python = ">=3.10"
 dependencies = []
 
+[project.scripts]
+ee = "eeformulas.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
 pictures = ["matplotlib>=3.8", "schemdraw>=0.19", "pillow"]
