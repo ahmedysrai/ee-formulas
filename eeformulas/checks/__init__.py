@@ -13,6 +13,9 @@ from importlib import import_module
 CHAPTERS = {
     "dc": "DC circuits",
     "timing": "Charging and ringing",
+    "ac": "AC and resonance",
+    "filters": "Filters",
+    "opamps": "Op-amps",
 }
 CHECKS: dict = {}
 
