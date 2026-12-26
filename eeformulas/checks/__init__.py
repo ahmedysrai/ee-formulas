@@ -16,6 +16,9 @@ CHAPTERS = {
     "ac": "AC and resonance",
     "filters": "Filters",
     "opamps": "Op-amps",
+    "mains": "Mains and three phase",
+    "converters": "Power converters",
+    "signals": "Sampling, noise and lines",
 }
 CHECKS: dict = {}
 
