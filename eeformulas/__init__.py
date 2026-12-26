@@ -1,1 +1,1 @@
-"""Electrical engineering formulas, each checked against a circuit simulation."""
+"""Electrical engineering formulas, each checked against a simulation."""

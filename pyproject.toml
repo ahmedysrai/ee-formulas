@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ee-formulas"
 version = "0.1.0"
-description = "Electrical engineering formulas, each checked against a circuit simulation"
+description = "Electrical engineering formulas, each checked against a simulation"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Ahmed Yasser Rabie Ismail" }]

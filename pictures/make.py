@@ -153,7 +153,7 @@ def sheet():
     """All formulas on one page: five to a row, one chapter per row."""
     fig = plt.figure(figsize=(20, 25), dpi=100)
     fig.text(0.03, 0.981, f"{len(FORMULAS)} electrical formulas, each raced against a "
-             "circuit simulation", fontsize=30, weight="bold")
+             "simulation", fontsize=30, weight="bold")
     fig.text(0.03, 0.967, "blue line: the formula      orange dots: the simulation      "
              "dashed: the shortcut that gets it wrong", fontsize=16, color=MUTED)
     top, height = 0.948, 0.943 / len(CHAPTERS)
@@ -213,6 +213,22 @@ def animation():
                    loop=0)
 
 
+def social():
+    """The 1280 x 640 image for the repository's social preview."""
+    fig = plt.figure(figsize=(12.8, 6.4), dpi=100)
+    fig.text(0.05, 0.86, f"{len(FORMULAS)} electrical formulas", fontsize=44, weight="bold")
+    fig.text(0.05, 0.775, "each raced against a simulation", fontsize=26, color=MUTED)
+    picks = [("boost-output", "boost converter"), ("two-rc-cutoff", "two RC stages"),
+             ("series-impedance", "series RLC")]
+    for k, (slug, caption) in enumerate(picks):
+        ax = fig.add_axes((0.055 + k * 0.32, 0.11, 0.27, 0.53))
+        plot(ax, slug, small=True, legend=False)
+        ax.tick_params(labelsize=10, which="both")
+        ax.set_title(caption, fontsize=17, color=INK, loc="left", pad=8)
+    fig.savefig(OUT / "social.png")
+    plt.close(fig)
+
+
 def main(names):
     OUT.mkdir(parents=True, exist_ok=True)
     for slug in names or FORMULAS:
@@ -221,7 +237,8 @@ def main(names):
     if not names:
         animation()
         sheet()
-        print("demo.gif, sheet.png")
+        social()
+        print("demo.gif, sheet.png, social.png")
 
 
 if __name__ == "__main__":
